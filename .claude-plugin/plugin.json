@@ -1,0 +1,10 @@
+{
+  "name": "animation-skills",
+  "version": "0.1.0",
+  "description": "兩種直式短片：復古電視購物風、手繪塗鴉搞笑。從劇本、配音、畫面到檢查，做出 1080×1920 的 MP4。Two vertical-video styles: retro TV-shopping parody and doodle comedy.",
+  "author": { "name": "chaworld" },
+  "homepage": "https://github.com/chaworld/animation-skills",
+  "repository": "https://github.com/chaworld/animation-skills",
+  "license": "Apache-2.0",
+  "keywords": ["video", "animation", "shorts", "reels", "remotion", "blender", "traditional-chinese", "tts"]
+}

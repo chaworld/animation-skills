@@ -1,0 +1,17 @@
+{
+  "title": "期末考防睡研發部（開場 15 秒範例）",
+  "voice": {"gemini_model": "gemini-3.8-flash-tts", "gemini_voice": "Charon",
+            "gemini_style": "台灣口音的年輕男生，像在認真報新聞一樣一本正經，語氣平穩但帶點無奈，講到荒謬的地方不笑場",
+            "kokoro_sid": 60, "kokoro_speed": 1.12},
+  "gap": 0.12, "lead": 0.2, "tail": 0.5,
+  "lines": [
+    {"shot": "room", "tts": "期末考前一晚，"},
+    {"shot": "found", "tts": "本公司正式成立，防睡研發部。", "joke": "機構戲仿"},
+    {"shot": "card", "tts": "員工一名，就是我。", "joke": "一人組織"},
+    {"shot": "wallet", "tts": "研發預算，零元。", "joke": "精確數字"},
+    {"shot": "bp", "tts": "第一號發明，自動翻頁課本。", "joke": "土法發明"},
+    {"shot": "test", "tts": "實測結果，", "beat": 0.3},
+    {"shot": "pages", "tts": "它翻得比我讀得還快。", "joke": "反效果"},
+    {"shot": "ask", "tts": "明天考試，你覺得我會過嗎？"}
+  ]
+}

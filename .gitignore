@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# Python and Node
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+
+# films made while trying things out inside this folder
+*.mp4
+*.wav
+*.mov
+out/
+build/
+.remotion-chrome
+.DS_Store

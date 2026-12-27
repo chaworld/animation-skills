@@ -1,0 +1,103 @@
+{
+  "title": "早睡購物台",
+  "bpm": 150,
+  "ticker": {"tag": "本台提醒", "items": ["早睡不用排隊", "晚安不加價", "手機請放遠一點", "貓說好用"], "from": "show", "to": "cat"},
+  "shots": [
+    {
+      "id": "hook", "look": "mono", "cut_out": "static",
+      "lines": [{"v": "LOW", "say": "凌晨兩點，還在滑手機？"}],
+      "beats": 9,
+      "layers": [
+        {"t": "text", "text": "凌晨兩點", "size": 170, "align": "left", "x": 70, "y": 330, "at": "L1"},
+        {"t": "text", "text": "還在滑手機？", "size": 128, "align": "left", "x": 70, "y": 520, "at": "L1.2"},
+        {"t": "prop", "name": "person", "args": {"ex": "flat", "pose": "type", "hood": "#6b7488", "style": "bob", "hair": 1}, "x": 400, "y": 1080, "w": 700, "move": "still"},
+        {"t": "prop", "name": "meter", "args": {"color": "#8a8f9c"}, "x": 800, "y": 1290, "w": 430, "screen": "02:00", "screen_color": "white"}
+      ]
+    },
+    {
+      "id": "title", "look": "title", "music": "build", "then": [{"at": "L1.2+1.5", "look": "purple"}],
+      "lines": [{"v": "M", "say": "隆重推出，早睡！", "voice": {"speed": 1.0}}],
+      "beats": 8,
+      "layers": [
+        {"t": "text", "text": "隆重推出", "size": 130, "color": "gold", "y": 330, "at": "L1"},
+        {"t": "headline", "text": "早", "style": "gold", "spin": true, "x": 285, "y": 800, "w": 640, "at": "L1.2"},
+        {"t": "headline", "text": "睡", "style": "gold", "spin": true, "x": 795, "y": 800, "w": 640, "at": "L1.2+0.5"},
+        {"t": "confetti", "at": "L1.2+1.5"},
+        {"t": "ribbon", "text": "深夜購物台獨家", "y": 1290, "at": "L1.2+2", "w": 1080}
+      ]
+    },
+    {
+      "id": "show", "look": "purple", "music": "lead", "bokeh": true, "floor": 0,
+      "lines": [{"v": "F", "say": "不用插電，不用安裝！"}],
+      "layers": [
+        {"t": "prop", "name": "podium", "args": {"color": "#7a1fd0"}, "y": 1320, "w": 1040},
+        {"t": "prop", "name": "host", "args": {"pose": "tada"}, "y": 940, "w": 860, "at": 1, "enter": "drop", "talk": 1},
+        {"t": "ribbon", "text": "全新一代", "y": 240, "at": 0.5},
+        {"t": "headline", "text": "不用插電", "style": "gold", "y": 450, "at": "L1", "out": "L1.2-0.4"},
+        {"t": "headline", "text": "不用安裝", "style": "mint", "y": 450, "at": "L1.2"}
+      ]
+    },
+    {
+      "id": "demo1", "look": "gold", "music": "break",
+      "lines": [{"v": "GUEST", "say": "早上起不來？"}, {"v": "M", "say": "早睡！"}],
+      "layers": [
+        {"t": "text", "text": "早上起不來？", "size": 150, "y": 330, "at": "L1", "out": "L2-0.5"},
+        {"t": "prop", "name": "person", "args": {"ex": "flat", "pose": "shrug", "hood": "#e86a3a"}, "x": 300, "y": 1080, "w": 660},
+        {"t": "prop", "name": "host", "args": {"pose": "point"}, "x": 770, "y": 1130, "w": 620, "at": "L2-0.6", "enter": "right", "face": "wink", "talk": 2},
+        {"t": "headline", "text": "早睡！", "style": "red", "y": 400, "at": "L2"}
+      ]
+    },
+    {
+      "id": "demo2", "look": "sky", "music": "break",
+      "lines": [{"v": "GUEST", "say": "報告寫不完？"}, {"v": "F", "say": "明天，再寫！"}],
+      "layers": [
+        {"t": "text", "text": "報告寫不完？", "size": 150, "y": 330, "at": "L1", "out": "L2-0.5"},
+        {"t": "prop", "name": "papers", "args": {"flag": "救"}, "x": 380, "y": 960, "w": 760, "play": 2, "loop": true, "move": "still"},
+        {"t": "prop", "name": "host", "args": {"pose": "thumb"}, "x": 790, "y": 1150, "w": 560, "at": "L2-0.6", "enter": "right", "face": "happy", "talk": 2},
+        {"t": "headline", "text": "明天再寫", "style": "blue", "y": 400, "at": "L2"}
+      ]
+    },
+    {
+      "id": "price", "look": "red", "music": "build", "then": [{"at": "L2.2", "look": "orange"}],
+      "lines": [{"v": "M", "say": "原價，熬夜三天！"}, {"v": "M", "say": "現在，只要放下手機！"}],
+      "beats": 13,
+      "layers": [
+        {"t": "prop", "name": "box", "args": {"title": "新品", "words": ["早睡"]}, "x": 420, "y": 1040, "w": 560},
+        {"t": "text", "text": "原價 熬夜三天", "size": 130, "y": 300, "at": "L1", "strike": "L2"},
+        {"t": "headline", "text": "放下手機", "style": "gold", "y": 540, "at": "L2.2"},
+        {"t": "seal", "text": "0元", "sub": "今晚限定", "x": 815, "y": 850, "size": 380, "at": "L2.2+1.5"},
+        {"t": "confetti", "at": "L2.2+1.5"}
+      ]
+    },
+    {
+      "id": "gift", "look": "green", "music": "lead",
+      "lines": [{"v": "F", "say": "再送你，一個完整的早晨！"}],
+      "beats": 9,
+      "layers": [
+        {"t": "prop", "name": "giftbox", "args": {"inside": "07:00"}, "x": 540, "y": 950, "w": 860, "enter": "drop", "at": 0.7, "play": 4, "wait": 1.5, "move": "still"},
+        {"t": "text", "text": "再送你", "size": 130, "y": 225, "at": "L1"},
+        {"t": "headline", "text": "一個早晨", "style": "red", "y": 450, "at": "L1.2"}
+      ]
+    },
+    {
+      "id": "cat", "look": "cream", "music": "lounge",
+      "lines": [{"v": "KID", "say": "我一天睡十六個小時，沒有副作用。"}],
+      "layers": [
+        {"t": "prop", "name": "cat", "x": 540, "y": 1020, "w": 800, "talk": 1, "move": "still"},
+        {"t": "ribbon", "text": "愛用者見證", "y": 240, "at": 0},
+        {"t": "bubble", "text": "一天睡 16 小時", "x": 600, "y": 480, "at": "L1", "tail": "left"},
+        {"t": "strip", "text": "※ 個人心得，因貓而異", "y": 1405, "at": "L1.2"}
+      ]
+    },
+    {
+      "id": "end", "look": "night", "music": "final",
+      "lines": [{"v": "M", "say": "想睡的，現在就按下去！"}, {"v": "FINE", "say": "本台也要睡了，晚安。", "at": 7}],
+      "beats": 14, "off": "end-1.6",
+      "layers": [
+        {"t": "prop", "name": "button", "x": 540, "y": 930, "w": 900, "play": 3, "wait": 3, "move": "still"},
+        {"t": "headline", "text": "現在就睡", "style": "chrome", "y": 430, "at": "L1.2"},
+        {"t": "strip", "text": "惡搞短片，沒有賣任何東西", "y": 1400, "at": "L2"}
+      ]
+    }
+  ]
+}

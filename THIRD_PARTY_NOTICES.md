@@ -1,0 +1,38 @@
+# 第三方元件 / Third-party components
+
+這個 repo 只放自己的程式和文件。下面的東西都**沒有**收在 repo 裡，是安裝或執行時從原出處下載的，各自有自己的授權。
+
+This repository contains only its own code and documents. Nothing below is included in it; each item is downloaded from its own source when you set up or run a skill, under its own licence.
+
+## 會影響你怎麼用的 / Worth reading
+
+| | |
+|---|---|
+| **Remotion**（塗鴉 skill） | 個人、非營利組織、3 人以下的公司免費；其他公司要買授權。Free for individuals, non-profits and companies of up to three people; others need a company licence. https://remotion.dev/license |
+| **Blender `bpy`**（復古 skill） | GPL-3.0。使用 `bpy` 的腳本在 `skills/retro-tv-shopping/scripts/tvshop/blender/`，它們的 Apache-2.0 授權和 GPLv3 相容。用 Blender 算出來的圖和影片不受 GPL 約束。Scripts that use `bpy` are in that folder; their Apache-2.0 licence is compatible with GPLv3. Pictures and films rendered with Blender are not covered by the GPL. https://www.blender.org/about/license/ |
+| **Gemini API**（塗鴉 skill，選用 / optional） | 要自己的金鑰，依 Google 的條款和價格；台詞會傳給 Google。Needs your own key, under Google's terms and prices; the narration text is sent to Google. |
+
+## 模型和字型 / Models and fonts
+
+| 元件 | 用途 | 授權 |
+|---|---|---|
+| Kokoro v1.1-zh (`kokoro-int8-multi-lang-v1_1`) | 旁白 narration | Apache-2.0；下載包裡的 eSpeak NG 資料是 GPL-3.0-or-later |
+| Paraformer (`sherpa-onnx-paraformer-zh-small-2024-03-09`) | 核對台詞 speech check | FunASR model licence（模型出自 ModelScope / FunASR） |
+| Noto Sans TC, Noto Serif TC, Chiron Hei HK, Baloo 2, WDXL Lubrifont TC | 畫面上的字 on-screen text | SIL Open Font License 1.1，來自 Google Fonts |
+| FluidR3 GM（選用 optional，自己安裝） | 配樂音色 music | MIT, © Frank Wen |
+
+## 程式 / Software
+
+| 元件 | 授權 |
+|---|---|
+| sherpa-onnx, opencc-python-reimplemented, requests | Apache-2.0 |
+| skia-python, numpy, scipy, soundfile | BSD-3-Clause |
+| pypinyin, mido, fonttools, pyclipper, pyworld, setuptools, React | MIT |
+| Pillow | MIT-CMU |
+| TypeScript | Apache-2.0 |
+| FluidSynth（選用 optional）, libsndfile（soundfile 內含 bundled） | LGPL-2.1-or-later |
+| FFmpeg（自己安裝 installed by you） | LGPL-2.1-or-later 或 GPL，看你裝的版本 depending on the build |
+| @sparticuz/chromium（只有 Remotion 下載不到瀏覽器時才用 fallback only） | MIT；Chromium 本身是 BSD-3-Clause 等 |
+
+授權資訊於 2026 年 12 月整理；以各專案自己的授權檔為準。
+Compiled in December 2026; each project's own licence file is what counts.
