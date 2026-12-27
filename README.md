@@ -1,8 +1,8 @@
-# 動畫短片 skill
+# 動畫短片 skill：用 Claude Code 做 Reels、Shorts 直式短片
 
-跟 Claude Code 說一句話，做出一支直式短片（1080×1920 MP4）：劇本、旁白、畫面、音效、檢查都包在裡面，不用付費服務也做得完。
+想做 IG Reels、YouTube Shorts 或 TikTok 短片，但不會剪片、不會畫動畫？裝上這組 Claude Code skill，說一句話，它就幫你寫劇本、配音、畫動畫、放上畫面文字，做完再檢查，輸出 1080×1920 的 MP4。除了 Claude Code 本身，不需要其他付費服務或金鑰。
 
-[English](#english)
+Claude Code skills that turn a one-line idea into an animated vertical video for Instagram Reels, YouTube Shorts or TikTok: script, voice-over, animation, on-screen text and checks, exported as a 1080×1920 MP4. Beyond Claude Code itself, no paid service or API key is needed. Narration is in Traditional Chinese (Mandarin). [Read more in English](#english)
 
 | 復古電視購物風 `retro-tv-shopping` | 手繪塗鴉搞笑 `doodle-comedy-shorts` |
 |---|---|
@@ -120,7 +120,7 @@ npx remotion render Doodle out/video.mp4      # 成品在 film/out/video.mp4
 
 ## English
 
-Two [Claude Code](https://code.claude.com/docs) skills that make vertical (1080×1920) short videos from a one-line request, with script, narration, pictures and checks. No paid service is required.
+Two [Claude Code](https://code.claude.com/docs) skills that make vertical (1080×1920) short videos from a one-line request, with script, narration, pictures and checks. Beyond Claude Code itself, no paid service is required.
 
 - **`retro-tv-shopping`**: a loud 1990s late-night TV-shopping parody for any subject. Gold 3D headlines, sunbursts, vinyl-toy props, disco music, VHS wear. Python only (needs Python **3.13** and ffmpeg); 3D is rendered by Blender's `bpy` package.
 - **`doodle-comedy-shorts`**: deadpan narration over crude doodles, treating a tiny problem like a government agency. Python 3.10+, Node 20.19+ and ffmpeg; rendered with Remotion.

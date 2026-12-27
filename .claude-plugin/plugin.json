@@ -6,5 +6,8 @@
   "homepage": "https://github.com/chaworld/animation-skills",
   "repository": "https://github.com/chaworld/animation-skills",
   "license": "Apache-2.0",
-  "keywords": ["video", "animation", "shorts", "reels", "remotion", "blender", "traditional-chinese", "tts"]
+  "keywords": [
+    "claude-code", "claude-skills", "text-to-video", "video-generation", "animation", "short-video",
+    "reels", "youtube-shorts", "tiktok", "remotion", "blender", "tts", "traditional-chinese"
+  ]
 }
