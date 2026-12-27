@@ -1,0 +1,13 @@
+skia-python>=138
+sherpa-onnx>=1.12
+opencc-python-reimplemented
+pypinyin
+numpy
+scipy
+soundfile
+mido
+pillow
+fonttools
+# character voices. Built from source on Linux and macOS, so it needs a C++ compiler; everything still works without it
+pyworld ; platform_system != "Windows"
+setuptools<81    # pyworld imports pkg_resources, which newer versions dropped

@@ -18,7 +18,7 @@ This repository contains only its own code and documents. Nothing below is inclu
 |---|---|---|
 | Kokoro v1.1-zh (`kokoro-int8-multi-lang-v1_1`) | 旁白 narration | Apache-2.0；下載包裡的 eSpeak NG 資料是 GPL-3.0-or-later |
 | Paraformer (`sherpa-onnx-paraformer-zh-small-2024-03-09`) | 核對台詞 speech check | FunASR model licence（模型出自 ModelScope / FunASR） |
-| Noto Sans TC, Noto Serif TC, Chiron Hei HK, Baloo 2, WDXL Lubrifont TC | 畫面上的字 on-screen text | SIL Open Font License 1.1，來自 Google Fonts |
+| Noto Sans TC, Noto Serif TC, Chiron Hei HK, Chiron GoRound TC, Baloo 2, WDXL Lubrifont TC | 畫面上的字 on-screen text | SIL Open Font License 1.1，來自 Google Fonts |
 | FluidR3 GM（選用 optional，自己安裝） | 配樂音色 music | MIT, © Frank Wen |
 
 ## 程式 / Software

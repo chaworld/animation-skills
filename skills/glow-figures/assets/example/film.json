@@ -1,0 +1,59 @@
+{
+  "title": "手機呢？",
+  "bpm": 100,
+  "cast": {
+    "P": {"kind": "person", "hair": "bob", "voice": "WOMAN"},
+    "B": {"kind": "blob", "shape": "gumdrop", "top": "antenna", "voice": "SMALL"}
+  },
+  "scenes": [
+    {
+      "id": "lost", "music": "open", "in": "dark", "head": 0.6,
+      "camera": [{"zoom": 1.5, "x": 0}, {"at": "L2", "zoom": 1.3, "for": 0.7}],
+      "lines": [
+        {"say": "出門前，手機不見了。", "show": "出門前|手機 [不見了]"},
+        {"who": "P", "say": "到底放在哪裡？"}
+      ],
+      "props": [{"t": "clock", "x": 232, "up": 430, "scale": 0.7, "hour": 7.9, "do": [{"at": 0.4, "hour": 8.0, "for": 4}]}],
+      "figures": [
+        {"who": "P", "x": -40, "hold": {"t": "phone", "scale": 0.42}, "torch": 1, "pose": "hold", "aim": "down", "look": "down", "brow": "worried",
+         "do": [{"at": 1.2, "pose": "aim-left", "aim": 200, "look": "left", "x": -20}, {"at": 2.1, "pose": "hold", "aim": -20, "look": "right", "x": -70, "sweat": 2}, {"at": "L2+0.1", "look": "front"}]}
+      ]
+    },
+    {
+      "id": "help", "music": "sneak", "in": "whip",
+      "camera": [{"zoom": 1.15, "x": 10}, {"at": "L2", "x": 25, "zoom": 1.3}],
+      "lines": [
+        {"who": "B", "say": "我幫你找。"},
+        {"say": "箱子裡，沒有。", "show": "箱子裡 [沒有]"}
+      ],
+      "props": [{"t": "box", "x": 30, "up": 540, "scale": 0.72, "at": "L1.end-0.1", "enter": "drop", "label": "雜物", "content": {"t": "wrong", "draw": 0, "do": [{"at": "L2:沒有", "draw": 1, "for": 0.25}]}, "do": [{"at": "L2+0.1", "open": 1, "light": 1, "for": 0.4}, {"at": "L2:沒有", "swing": 4}]}],
+      "figures": [
+        {"who": "P", "x": -210, "hold": {"t": "phone", "scale": 0.42}, "torch": 1, "pose": "hold", "aim": -12, "do": [{"at": "L2", "aim": [30, 540], "look": "up"}, {"at": "L2:沒有+0.2", "droop": 0.6}]},
+        {"who": "B", "x": 250, "enter": "right", "do": [{"at": "L1", "hop": 50}, {"at": "L2", "pose": "point-left", "look": "up"}, {"at": "L2:沒有+0.1", "eyes": "x"}]}
+      ]
+    },
+    {
+      "id": "hand", "music": "quiet", "tail": 0.8,
+      "camera": [{"zoom": 1.35, "x": 20}, {"at": "L1:手上", "zoom": 1.5, "x": 10, "for": 0.9}],
+      "lines": [
+        {"who": "B", "say": "那你手上，拿什麼在照？"}
+      ],
+      "figures": [
+        {"who": "P", "x": -170, "hold": {"t": "phone", "scale": 0.42}, "torch": 1, "pose": "hold", "aim": -12, "do": [{"at": "L1:手上+0.2", "look": [-20, 230]}, {"at": "L1.end+0.1", "torch": 0}, {"at": "L1.end+0.3", "surprise": true, "look": "front"}]},
+        {"who": "B", "x": 190, "do": [{"at": "L1", "lean": -6}, {"at": "L1.end", "eyes": "happy", "lean": 0}]}
+      ]
+    },
+    {
+      "id": "end", "music": "lift", "out": "iris", "iris": "B", "tail": 1.7,
+      "camera": [{"zoom": 1.2, "x": 0}],
+      "lines": [
+        {"say": "要找的東西，常常已經在手上了。", "show": "要找的東西|常常 [已經在手上]", "hit": true}
+      ],
+      "props": [{"t": "burst", "x": 0, "up": 420, "at": 0.4}, {"t": "burst", "x": -200, "up": 520, "at": "L1:手上"}],
+      "figures": [
+        {"who": "P", "x": -190, "hold": {"t": "phone", "scale": 0.42}, "pose": "wave", "eyes": "happy", "do": [{"at": 0.3, "hop": 90, "times": 2}]},
+        {"who": "B", "x": 190, "pose": "cheer", "eyes": "happy", "do": [{"at": 0.45, "hop": 80, "times": 3}, {"at": "end-1.5", "pose": "stand"}]}
+      ]
+    }
+  ]
+}
