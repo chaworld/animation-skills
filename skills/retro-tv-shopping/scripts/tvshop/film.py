@@ -208,8 +208,10 @@ class Film:
                     raise FilmError(f"no voice for {l['id']}; run the voice step first")
                 x, sr = sf.read(path)
                 l["_from"] = round(float(l["at"]) * B) if "at" in l else round(t)
-                if i and l["_from"] < t - 1:
-                    warn.append(f"{l['id']} starts before the line in front of it has ended")
+                before = s["lines"][i - 1]
+                if i and l["_from"] < before["_from"] + before["_dur"]:
+                    warn.append(f"{l['id']} was to start at beat {l['at']}, but the line in front of it is longer now; it starts at beat {t / B:.1f}")
+                    l["_from"] = round(t)
                 l["_dur"] = int(np.ceil(len(x) / sr * FPS))
                 l["_env"] = envelope(x, sr, l["_dur"])
                 l["_phrases"] = phrases(x, sr, l["say"])

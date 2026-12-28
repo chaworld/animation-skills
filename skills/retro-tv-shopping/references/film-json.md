@@ -33,7 +33,7 @@ Unknown names stop with a message that says which shot and what is allowed; fiel
 
 | Field | Meaning |
 |---|---|
-| `lines` | spoken in order. `v` voice, `say` text, `tts` other spelling for the voice, `at` start beat (default: right after the line before), `gap` beats after it, `gain`, `voice` overrides such as `{"speed": 1.0}` |
+| `lines` | spoken in order. `v` voice, `say` text, `tts` other spelling for the voice, `at` start beat (default: right after the line before; moved back if that line is still speaking), `gap` beats after it, `gain`, `voice` overrides such as `{"speed": 1.0}` |
 | `beats` | minimum length. The shot is always long enough for its lines |
 | `look`, `then` | background, and changes of background at a cue |
 | `music` | see below |

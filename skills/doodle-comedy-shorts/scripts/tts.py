@@ -64,14 +64,14 @@ class Kokoro:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--script", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--engine", default="auto", choices=["auto", "gemini", "kokoro"])
+    ap.add_argument("--engine", default="auto", choices=["auto", "gemini", "kokoro", "files"], help="files: line00.wav, line01.wav ... are already in --out (your own recording, or the qwen-voice skill)")
     ap.add_argument("--only", default=""); ap.add_argument("--env-file", action="append", default=[])
     a = ap.parse_args()
     sc = json.load(open(a.script, encoding="utf8")); lines = sc["lines"]; v = sc.get("voice", {})
     only = {int(x) for x in a.only.split(",") if x}
     os.makedirs(a.out, exist_ok=True)
     key = load_key(a.env_file) if a.engine in ("auto", "gemini") else ""
-    engine = "gemini" if key else "kokoro"
+    engine = "files" if a.engine == "files" else "gemini" if key else "kokoro"
     if a.engine == "gemini" and not key: sys.exit("No GEMINI_API_KEY found (env var or .env). Refusing to fall back because --engine gemini was given.")
     print(f"engine: {engine}" + (" (key found, value hidden)" if key else ""))
     kok = None
@@ -81,6 +81,9 @@ def main():
     uf = os.path.join(a.out, "usage.json"); usage = json.load(open(uf)) if os.path.exists(uf) else {"calls": []}
     for i, l in enumerate(lines):
         if only and i not in only: continue
+        if engine == "files":
+            if not os.path.exists(os.path.join(a.out, f"line{i:02d}.wav")): sys.exit(f"{a.out}/line{i:02d}.wav is not there: {l['tts']}")
+            continue
         if engine == "gemini":
             s, sr, u = gemini_synth(l["tts"], key, v.get("gemini_model", "gemini-3.8-flash-tts"), v.get("gemini_voice", "Charon"), l.get("style", v.get("gemini_style", "")))
             usage["calls"].append({"i": i, "in": u.get("promptTokenCount", 0), "out": u.get("candidatesTokenCount", 0)}); json.dump(usage, open(uf, "w"))

@@ -1,13 +1,35 @@
 {
   "name": "animation-skills",
-  "version": "0.2.0",
-  "description": "三種直式短片：黑底發光小人說故事、復古電視購物風、手繪塗鴉搞笑。從劇本、配音、畫面到檢查，做出 1080×1920 的 MP4。Three vertical-video styles: glowing figures on black, retro TV-shopping parody and doodle comedy.",
-  "author": { "name": "chaworld" },
+  "version": "0.3.0",
+  "description": "五種直式短片加一個免費配音：手繪慢解說、漫畫風劇情（3D 墨線或 AI 影片剪接）、黑底發光小人、復古電視購物風、手繪塗鴉搞笑、Qwen3-TTS 配音。從劇本、配音、畫面到檢查，做出 1080×1920 的 MP4。Five vertical-video styles (hand-drawn explainer, manga story, glowing figures, retro TV shopping, doodle comedy) and a free local voice.",
+  "author": {
+    "name": "chaworld"
+  },
   "homepage": "https://github.com/chaworld/animation-skills",
   "repository": "https://github.com/chaworld/animation-skills",
   "license": "Apache-2.0",
   "keywords": [
-    "claude-code", "claude-skills", "text-to-video", "video-generation", "animation", "character-animation", "explainer-video", "short-video",
-    "reels", "youtube-shorts", "tiktok", "remotion", "blender", "tts", "traditional-chinese"
+    "claude-code",
+    "claude-skills",
+    "text-to-video",
+    "video-generation",
+    "animation",
+    "character-animation",
+    "explainer-video",
+    "short-video",
+    "reels",
+    "youtube-shorts",
+    "tiktok",
+    "manga",
+    "anime",
+    "storyboard",
+    "ai-video",
+    "google-flow",
+    "remotion",
+    "blender",
+    "tts",
+    "text-to-speech",
+    "qwen3-tts",
+    "traditional-chinese"
   ]
 }

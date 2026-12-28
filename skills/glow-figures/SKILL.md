@@ -49,6 +49,7 @@ and the demand of this style: **a list of points looks empty here, a small story
 - **A new object** made for this story: `my-film/props.py` (end of `references/acting-and-props.md`). It is what people remember, and usually 10–25 lines.
 - **Own hand positions**: `"pose": [[-150, 300], [60, 330]]`.
 - **Another body**: combine `shape`, `top`, `hair`, `scale`, `label`; two figures should differ in outline, not only in brightness.
+- **Another voice:** put `my-film/voice/<scene>_<line>.wav` there (your own recording, or the qwen-voice skill of this plugin) and it is used instead of the built-in one; all timing follows it.
 
 ## What went wrong before
 

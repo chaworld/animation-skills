@@ -1,0 +1,7 @@
+# enough to cut a film from clips
+numpy
+scipy
+soundfile
+mido
+pillow
+fonttools

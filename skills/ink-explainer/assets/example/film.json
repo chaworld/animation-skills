@@ -1,0 +1,93 @@
+{
+  "title": "指針為什麼往右轉",
+  "brand": "小事",
+  "cast": {
+    "it": {"kind": "creature", "badge": "好奇中", "voice": "SMALL"},
+    "you": {"kind": "person", "hair": "bob", "shirt": "blue", "glasses": true}
+  },
+  "scenes": [
+    {
+      "id": "ask", "chapter": "每天都在看", "music": "calm",
+      "title": ["時鐘的指針", "為什麼往右轉"],
+      "lines": [{"say": "時鐘你每天都在看，可是你有沒有想過，指針為什麼往右轉？", "sub": "時鐘你每天都在看，|可是你有沒有想過，|指針為什麼[往右轉]？"}],
+      "props": [
+        {"t": "clock", "x": 0, "up": 590, "scale": 0.95, "numbers": 1, "hour": 9.9, "do": [{"at": "L1.3", "hour": 12.9, "for": 2.2}]},
+        {"t": "arrow", "x": -140, "up": 770, "dx": 280, "belly": -0.2, "draw": 0, "do": [{"at": "L1:往右", "draw": 1, "for": 0.6}]}
+      ],
+      "figures": [
+        {"who": "you", "x": -300, "scale": 1.0, "do": [{"at": "L1.2", "pose": "think", "brow": "doubt", "mouth": "flat"}]},
+        {"who": "it", "x": 300, "scale": 1.15, "look": [0, 590], "do": [{"at": "L1.2", "pose": "point-up"}, {"at": "L1:往右", "hop": 60, "eyes": "wide", "mouth": "o"}]}
+      ],
+      "sfx": {"name": "birds", "at": 0.4, "x": 400}
+    },
+    {
+      "id": "stick", "chapter": "一根棍子", "music": "curious",
+      "title": ["最早看時間", "靠的是影子"],
+      "source": ["日晷：看影子指到哪裡，就知道時間"],
+      "lines": [{"say": "還沒有時鐘以前，人們在地上立一根棍子，看它的影子指到哪裡。", "sub": "還沒有時鐘以前，|人們在地上立[一根棍子]，|看它的[影子]指到哪裡。"}],
+      "props": [
+        {"t": "sundial", "x": 0, "up": 500, "scale": 0.88, "enter": "pop", "hour": 8, "sun": 0, "do": [{"at": "L1.3", "sun": 1, "for": 0.5}]}
+      ],
+      "labels": [
+        {"text": "棍子", "x": -330, "up": 770, "to": [-10, 508], "at": "L1:棍子"},
+        {"text": "影子", "x": -390, "up": 330, "to": [-100, 556], "at": "L1:影子", "fill": "amber"}
+      ],
+      "figures": [
+        {"who": "it", "x": 380, "scale": 0.85, "enter": "right", "at": 0.2, "badge": "", "do": [{"at": "L1.3", "pose": "point-left"}]}
+      ]
+    },
+    {
+      "id": "turn", "music": "curious",
+      "title": ["北半球的影子", "剛好往右繞"],
+      "source": ["資料：SEIKO 博物館〈日晷〉、BBC Science Focus", "從上往下看，北方朝上"],
+      "lines": [{"say": "在北半球，太陽從東邊，經過南邊，走到西邊。地上的影子，就剛好往右繞了半圈。", "sub": "在[北半球]，太陽從東邊，|經過南邊，走到西邊。|地上的影子，|就剛好[往右]繞了半圈。"}],
+      "props": [
+        {"t": "sundial", "x": 0, "up": 470, "scale": 0.95, "hour": 6.3, "do": [{"at": "L1:太陽", "hour": 17.7, "for": 6.2, "how": "smooth"}]},
+        {"t": "arrow", "x": -190, "up": 690, "dx": 380, "belly": -0.24, "draw": 0, "width": 12, "do": [{"at": "L1:往右", "draw": 1, "for": 0.8}]}
+      ],
+      "labels": [
+        {"text": "東", "x": 440, "up": 470, "size": 40, "at": 0.3},
+        {"text": "南", "x": 0, "up": 52, "size": 40, "at": 0.45},
+        {"text": "西", "x": -440, "up": 470, "size": 40, "at": 0.6}
+      ]
+    },
+    {
+      "id": "copy", "chapter": "照著影子做", "night": true, "music": "night",
+      "title": ["後來做鐘的人", "照著影子做"],
+      "lines": [{"say": "後來有人做出機械鐘，就讓指針，照著影子的方向走。", "sub": "後來有人做出[機械鐘]，|就讓指針，|照著[影子的方向]走。"}],
+      "props": [
+        {"t": "desk", "x": 0, "front": true},
+        {"t": "lamp", "x": 380, "up": 330, "scale": 1.5, "front": true},
+        {"t": "clock", "x": -240, "up": 560, "scale": 1.0, "hour": 9, "enter": "pop", "at": "L1:機械", "do": [{"at": "L1.2", "hour": 15, "for": 2.6}]}
+      ],
+      "figures": [
+        {"who": "you", "x": 130, "up": 160, "seated": true, "scale": 1.15, "hold": {"t": "pencil", "scale": 0.8}, "look": [-240, 560], "do": [{"at": "L1:指針", "eyes": "happy", "mouth": "big"}]}
+      ],
+      "sfx": {"name": "crickets", "at": 0.6, "x": -400}
+    },
+    {
+      "id": "left", "chapter": "換個地方", "music": "calm",
+      "title": ["要是在南半球發明", "也許就往左轉"],
+      "source": ["這一段是推論：南半球的影子繞的方向相反"],
+      "lines": [{"say": "南半球的影子，繞的方向剛好相反。要是時鐘在那裡發明，指針也許就往左轉。", "sub": "[南半球]的影子，|繞的方向剛好相反。|要是時鐘在那裡發明，|指針也許就[往左轉]。"}],
+      "props": [
+        {"t": "clock", "x": 0, "up": 590, "scale": 1.05, "hour": 14, "do": [{"at": "L1.2", "hour": 9, "for": 6}]},
+        {"t": "arrow", "x": 150, "up": 785, "dx": -300, "belly": 0.2, "draw": 0, "do": [{"at": "L1:往左-0.4", "draw": 1, "for": 0.5}]}
+      ],
+      "figures": [
+        {"who": "it", "x": -330, "scale": 1.1, "badge": "好奇中", "look": [0, 590], "do": [{"at": "L1.2", "eyes": "dizzy", "mouth": "wavy"}, {"at": "L1:往左", "eyes": "wide", "mouth": "o", "badge": "原來如此", "hop": 70}]},
+        {"who": "you", "x": 320, "scale": 0.95, "do": [{"at": "L1.3", "pose": "shrug"}]}
+      ]
+    },
+    {
+      "id": "end", "night": true, "music": "quiet", "tail": 2.4,
+      "title": ["還有什麼東西", "是照著老樣子做的"],
+      "lines": [{"say": "你身邊還有什麼東西，是照著很久以前的樣子做的？", "sub": "你身邊還有什麼東西，|是照著[很久以前的樣子]做的？"}],
+      "closing": {"text": "留言告訴我", "small": ["下一集就畫它"], "at": "L1.end+0.4"},
+      "props": [{"t": "window", "x": 230, "up": 640, "scale": 1.15, "sky": "dusk", "moon": 1, "out": "L1.end+0.2", "exit": "fade"}, {"t": "shine", "x": -190, "up": 160, "r": 420}],
+      "figures": [
+        {"who": "it", "x": -190, "scale": 1.25, "badge": "", "look": [230, 640], "do": [{"at": "L1.end+0.4", "look": "front", "pose": "wave", "eyes": "happy", "mouth": "big"}]}
+      ]
+    }
+  ]
+}

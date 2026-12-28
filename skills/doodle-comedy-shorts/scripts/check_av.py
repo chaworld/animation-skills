@@ -19,7 +19,7 @@ def recognizer():
 
 def score(rec, s, sr, ref):
     import opencc
-    if sr == 24000: s, sr = np.interp(np.arange(0, len(s), 1.5), np.arange(len(s)), s), 16000   # the recogniser logs a warning for any other rate
+    if sr != 16000: s, sr = np.interp(np.arange(0, len(s), sr / 16000), np.arange(len(s)), s), 16000   # the recogniser logs a warning for any other rate
     st = rec.create_stream(); st.accept_waveform(sr, s.astype(np.float32)); rec.decode_stream(st)
     r = re.sub(r"[，。：？！、\s]", "", opencc.OpenCC("t2s").convert(ref)).lower(); h = st.result.text.replace(" ", "").lower()
     return difflib.SequenceMatcher(None, r, h).ratio(), h

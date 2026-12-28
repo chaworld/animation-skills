@@ -1,12 +1,14 @@
 {
   "name": "chaworld-animation",
   "description": "做直式短片動畫的 Claude Code skill",
-  "owner": { "name": "chaworld" },
+  "owner": {
+    "name": "chaworld"
+  },
   "plugins": [
     {
       "name": "animation-skills",
       "source": "./",
-      "description": "黑底發光小人、復古電視購物風、手繪塗鴉搞笑短片 / Glowing-figure stories, retro TV-shopping parody and doodle comedy shorts",
+      "description": "手繪慢解說、漫畫風劇情、黑底發光小人、復古電視購物風、手繪塗鴉搞笑短片，加 Qwen3-TTS 免費配音 / Hand-drawn explainers, manga-style stories, glowing figures, retro TV-shopping parody, doodle comedy shorts, and a free local voice",
       "category": "media"
     }
   ]

@@ -1,0 +1,58 @@
+{
+  "title": "最後一把傘",
+  "seed": 21,
+  "look": "2D hand-inked manga animation, flat matte colours, uneven black ink outlines, one flat shadow tone, aged paper texture, muted palette of sage green, mustard, brick red and slate blue, grey rainy daylight, no gradients, no photo look",
+  "cast": {
+    "Nian": "Nian, a woman of about 28, chin-length straight dark brown hair with a loose parted fringe, mustard yellow knitted jumper, slate grey trousers, brick red shoes, no glasses.",
+    "Bo": "Bo, a tall man of about 45, short tousled grey-brown hair, round glasses, open slate blue cardigan over a cream shirt, brown trousers, brown shoes."
+  },
+  "shots": [
+    {
+      "id": "01", "sec": 3.4, "what": "雨天的小店門口，兩個人在遮雨棚下看雨，中間只剩一把傘",
+      "draw": "s01", "place": "shop",
+      "image": "Wide shot from across the street of a tiny old corner shop on a rainy day, striped brick red and cream awning. Nian stands left of the door, Bo stands right of it, both look up at the rain. Between them an umbrella stand holding one single closed brick red umbrella",
+      "motion": "Rain falls and drips from the edge of the awning. Both look up, blink, then slowly turn their heads towards the umbrella. The camera pushes in very slowly"
+    },
+    {
+      "id": "02", "sec": 2.3, "what": "兩隻手同時伸向傘柄，停住",
+      "draw": "s02", "place": "shop",
+      "image": "Close-up of the curved wooden handle of a closed brick red umbrella in a stand. From the left the hand of Nian in a mustard sleeve, from the right the hand of Bo in a slate blue sleeve, both a hand's width away from the handle",
+      "motion": "Both hands reach for the handle at the same moment, stop just before touching it, and draw back a little. The umbrella does not move. Fixed camera"
+    },
+    {
+      "id": "03", "sec": 3.4, "what": "她請他拿，他搖手說不用",
+      "draw": "s03", "place": "shop",
+      "image": "Medium shot under the awning, Nian on the left and Bo on the right facing each other, slightly embarrassed, the red umbrella in its stand between them, rain behind",
+      "motion": "Nian offers the umbrella with an open palm and a small smile. Bo raises both hands and waves them: no, you take it. Fixed camera"
+    },
+    {
+      "id": "04", "sec": 2.7, "what": "一隻橘貓走過來，在傘旁邊坐下，抬頭看他們",
+      "draw": "s04", "place": "shop",
+      "image": "Low angle close to the wet pavement: the umbrella stand with the red umbrella, the legs of Nian and Bo on both sides, a ginger cat entering from the right",
+      "motion": "The cat walks in from the right, sits down next to the stand and looks up. The people stand still. Fixed camera near the ground"
+    },
+    {
+      "id": "05", "sec": 4.4, "what": "兩個人撐同一把傘走進雨裡，貓走在中間",
+      "draw": "s05", "place": "street",
+      "image": "From behind, along a rainy street with old houses: Bo on the right holds the open red umbrella over himself and Nian on the left, the ginger cat walks between them",
+      "motion": "They walk away from the camera side by side under the umbrella, the cat trots between them, rain falls. The camera follows very slowly"
+    }
+  ],
+  "captions": [
+    {"at": "01+0.5", "for": 2.4, "text": "雨沒有要停的意思", "sub": "The rain had other plans"},
+    {"at": "02+0.3", "for": 1.7, "text": "只剩一把", "sub": "Only one left"},
+    {"at": "03+1.0", "for": 0.75, "text": "你拿", "sub": "You take it", "x": 330, "y": 240},
+    {"at": "03+1.85", "for": 1.2, "text": "不不，你拿", "sub": "No no, you", "x": 740, "y": 185},
+    {"at": "04+1.5", "for": 1.1, "text": "？", "x": 800, "y": 800, "size": 130},
+    {"at": "05+1.7", "for": 2.7, "text": "最後一把傘", "sub": "The Last Umbrella", "y": 200, "size": 120}
+  ],
+  "ambience": [{"from": "01", "to": "end", "s": "rain"}, {"from": "05", "to": "end", "s": "rain_roof", "gain": 0.6}],
+  "sfx": [
+    {"at": "02+0.9", "s": "cloth"}, {"at": "02+1.4", "s": "gasp", "gain": 0.6}, {"at": "03+1.1", "s": "cloth", "gain": 0.7, "pan": -0.4}, {"at": "03+1.9", "s": "cloth", "gain": 0.7, "pan": 0.4},
+    {"at": "04+0.15", "s": "paw", "pan": 0.5}, {"at": "04+0.4", "s": "paw", "pan": 0.4}, {"at": "04+0.65", "s": "paw", "pan": 0.3}, {"at": "04+0.9", "s": "paw", "pan": 0.2}, {"at": "04+1.6", "s": "chime", "gain": 0.7},
+    {"at": "05-0.15", "s": "umbrella"}, {"at": "05+0.4", "s": "wet_step"}, {"at": "05+0.93", "s": "wet_step"}, {"at": "05+1.45", "s": "wet_step"}, {"at": "05+1.98", "s": "wet_step"}, {"at": "05+2.5", "s": "wet_step"},
+    {"at": "05+3.03", "s": "wet_step"}, {"at": "05+3.55", "s": "wet_step"}
+  ],
+  "music": [{"from": "01", "mood": "tender"}, {"from": "02", "to": "03+1.0", "mood": "still"}, {"from": "03+1.0", "to": "04+1.4", "mood": "sneak"}, {"from": "05-0.6", "to": "end", "mood": "waltz"}],
+  "cover": {"at": "03+2.5", "text": "最後一把傘", "sub": "The Last Umbrella", "y": 1240}
+}

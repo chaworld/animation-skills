@@ -54,6 +54,7 @@ free. The look makes people stop; the script makes them stay. So most of the eff
 - **A new 3D object:** write `my-film/props.py` (`references/props.md`). An original main character made for the subject is
   what lifts a film from template to memorable: give the subject itself a face, hands and one habit.
 - **A drawing the layers do not cover:** a function in `my-film/shots.py`, used as `{"t": "custom", "name": "..."}` (end of `references/film-json.md`).
+- **Another voice:** put `my-film/voice/<scene>_<line>.wav` there (your own recording, or the qwen-voice skill of this plugin) and it is used instead of the built-in one; all timing follows it.
 
 ## What went wrong before
 

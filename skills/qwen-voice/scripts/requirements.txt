@@ -1,0 +1,7 @@
+# Qwen3-TTS, the official package (Apache-2.0). It brings torch and transformers
+qwen-tts==0.1.1
+soundfile
+scipy
+sherpa-onnx>=1.12
+opencc-python-reimplemented
+pypinyin

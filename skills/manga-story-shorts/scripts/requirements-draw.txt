@@ -1,0 +1,7 @@
+# to draw shots here. Python 3.13 (the 3D package bpy 5.3 exists for exactly this version)
+-r requirements.txt
+bpy==5.3.1
+numba
+scikit-image
+opencv-python-headless
+OpenEXR

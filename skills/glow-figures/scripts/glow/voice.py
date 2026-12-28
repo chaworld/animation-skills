@@ -93,6 +93,34 @@ def close_mic(y):
     return y
 
 
+def recording(film, line):
+    """my-film/voice/<line id>.wav: a voice from somewhere else, such as your own recording or the qwen-voice skill"""
+    for name in (line["id"] + ".wav", line["id"] + ".flac", line["id"] + ".mp3"):
+        p = os.path.join(film.dir, "voice", name)
+        if os.path.exists(p):
+            return p
+
+
+def take(path):
+    """a finished recording: only cut to length and brought to the same loudness"""
+    x, sr = sf.read(path, always_2d=True)
+    x = resample_poly(x.mean(1), SR, sr) if sr != SR else x.mean(1)
+    x = x * 0.1 / max(1e-4, np.sqrt((x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2).mean())) if np.abs(x).max() > 0 else x
+    x = tighten(x, SR, 0.45)
+    return x * min(1, 0.95 / max(1e-4, np.abs(x).max()))
+
+
+def kokoro():
+    import sherpa_onnx
+    k = KOKORO
+    if not os.path.exists(k + "/model.int8.onnx"):
+        raise SystemExit(f"voice model not found in {CACHE}; run: python make.py setup")
+    model = sherpa_onnx.OfflineTtsKokoroModelConfig(
+        model=k + "/model.int8.onnx", voices=k + "/voices.bin", tokens=k + "/tokens.txt", data_dir=k + "/espeak-ng-data",
+        dict_dir=k + "/dict", lexicon=k + "/lexicon-us-en.txt," + k + "/lexicon-zh.txt")
+    return sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=model, num_threads=2)))
+
+
 def make(film):
     import opencc
     d = os.path.join(film.build, "voice")
@@ -111,29 +139,32 @@ def make(film):
     for _, l in film.lines():
         own = l.get("voice", {})
         v = {**film.voices[own if isinstance(own, str) else l["_voice"]], **(own if isinstance(own, dict) else {})}
-        key = digest(l.get("tts", l["say"]), v, world)
+        file = recording(film, l)
+        key = digest(l["say"], file, os.path.getsize(file), int(os.path.getmtime(file))) if file else digest(l.get("tts", l["say"]), v, world)
         if done.get(l["id"], {}).get("key") != key or not os.path.exists(os.path.join(d, l["id"] + ".wav")):
-            jobs.append((l, v, key))
+            jobs.append((l, v, key, file))
     if jobs:
-        import sherpa_onnx
-        if not os.path.exists(KOKORO + "/model.int8.onnx"):
-            raise SystemExit(f"voice model not found in {CACHE}; run: python make.py setup")
-        k = KOKORO
-        kokoro = sherpa_onnx.OfflineTtsKokoroModelConfig(
-            model=k + "/model.int8.onnx", voices=k + "/voices.bin", tokens=k + "/tokens.txt", data_dir=k + "/espeak-ng-data",
-            dict_dir=k + "/dict", lexicon=k + "/lexicon-us-en.txt," + k + "/lexicon-zh.txt")
-        tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=kokoro, num_threads=2)))
         cc, asr = opencc.OpenCC("tw2s"), recogniser() if os.path.exists(ASR) else None
-        for l, v, key in jobs:
-            g = tts.generate(cc.convert(l.get("tts", l["say"])), sid=v["sid"], speed=v["speed"])
-            sr = g.sample_rate
-            x = tighten(np.array(g.samples, np.float64), sr)
-            y = close_mic(resample_poly(repitch(x, sr, v) if world and "f0" in v else x, SR, sr))
+        tts = kokoro() if any(not file for *_, file in jobs) else None
+        for l, v, key, file in jobs:
+            if file:
+                y = take(file)
+            else:
+                g = tts.generate(cc.convert(l.get("tts", l["say"])), sid=v["sid"], speed=v["speed"])
+                sr = g.sample_rate
+                x = tighten(np.array(g.samples, np.float64), sr)
+                y = close_mic(resample_poly(repitch(x, sr, v) if world and "f0" in v else x, SR, sr))
             sf.write(os.path.join(d, l["id"] + ".wav"), y, SR)
             k, text = score(asr, y, SR, l, cc) if asr else (1, "")
-            done[l["id"]] = {"key": key, "seconds": round(len(y) / SR, 2), "score": round(k, 2), "heard": text}
+            done[l["id"]] = {"key": key, "seconds": round(len(y) / SR, 2), "score": round(k, 2), "heard": text, "own": bool(file)}
             json.dump(done, open(log, "w", encoding="utf8"), ensure_ascii=False, indent=1)
-    print(f"  {len(jobs)} line(s) spoken, {len(film.lines()) - len(jobs)} unchanged")
+    known = {l["id"] for _, l in film.lines()}
+    own = os.path.join(film.dir, "voice")
+    lost = [f for f in sorted(os.listdir(own)) if f.endswith((".wav", ".flac", ".mp3")) and f.rsplit(".", 1)[0] not in known] if os.path.isdir(own) else []
+    if lost:
+        print(f"  note: {', '.join(lost[:6])} in voice/ belong to no line; the lines are called {', '.join(sorted(known)[:4])} ...")
+    mine = sum(bool(done[l["id"]].get("own")) for _, l in film.lines())
+    print(f"  {len(jobs)} line(s) spoken, {len(film.lines()) - len(jobs)} unchanged" + (f"; {mine} of {len(film.lines())} come from {film.dir}/voice" if mine else ""))
     for _, l in film.lines():
         r = done[l["id"]]
         if r["score"] < 0.8:

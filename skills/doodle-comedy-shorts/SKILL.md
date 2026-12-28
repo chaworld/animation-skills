@@ -31,6 +31,8 @@ script.json ──joke_check──► tts.py ──check_av lines──► timel
 3. **Voice** → `python $S/scripts/tts.py --script film/script.json --out film/voice --engine kokoro` (free).
    `--engine auto` uses Gemini when it finds a key, which spends the user's money: get a yes first unless they already
    supplied a key for this. Never print or package the key. See `references/tts.md`.
+   Another voice: put `line00.wav`, `line01.wav` ... into `film/voice` (your own recording, or the qwen-voice skill of this
+   plugin: `say.py film film`), then run the same command with `--engine files`.
    Then `python $S/scripts/check_av.py lines --script film/script.json --voice film/voice`, read what it heard,
    and redo wrong lines with `--only` or by rewording.
 4. **Timeline** → `python $S/scripts/timeline.py --script film/script.json --voice film/voice --project film`.
